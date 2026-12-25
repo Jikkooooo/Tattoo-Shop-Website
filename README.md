@@ -11,7 +11,7 @@ Website built for **Toxz Tattoo & Body Piercing** (Guadalupe Commercial Complex,
 
 ## About This Project
 
-This started as a project for our university (College of Information and Sciences), where we had to build a working website for a real business. We started working on it in May 2024 and finished the working version in June 2024 using PHP, HTML/CSS, MySQL, and XAMPP.
+This started as a project for our university (College of Information and Sciences), where we had to build a working website for a real business. We started working on it in May 2024 and finished the working locally run version in June 2024 using PHP, HTML/CSS, MySQL, and XAMPP.
 
 In December 2026, I revisited the project and migrated everything to plain JavaScript and Firebase (Auth, Firestore, and Hosting).
 
