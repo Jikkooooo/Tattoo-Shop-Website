@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile | Toxz Tattoo &amp; Body Piercing</title>
+  <link rel="icon" type="image/x-icon" href="image/toxzlogo.png">
+  <link rel="stylesheet" href="css/base.css?v=16">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="https://kit.fontawesome.com/538907d71c.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container page-section-spacer">
+    <form id="editProfileForm" class="edit_form">
+      <h4 class="text-center mb-4">Edit Profile</h4>
+      <div id="alertBox"></div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label class="form-label" for="edt_fname">First Name</label>
+          <input type="text" class="form-control" id="edt_fname" name="edt_fname" required>
+        </div>
+        <div class="form-group col-md-6">
+          <label class="form-label" for="edt_lname">Last Name</label>
+          <input type="text" class="form-control" id="edt_lname" name="edt_lname" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label class="form-label" for="edt_email">Email</label>
+          <input type="email" class="form-control" id="edt_email" name="edt_email" required>
+        </div>
+        <div class="form-group col-md-6">
+          <label class="form-label" for="edt_contactNum">Contact Number</label>
+          <input type="tel" class="form-control" id="edt_contactNum" name="edt_contactNum" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="edt_address">Address</label>
+        <input type="text" class="form-control" id="edt_address" name="edt_address" required>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" id="updateBtn" class="btn btn-danger mr-2">Update</button>
+        <button type="reset" class="btn btn-secondary">Reset</button>
+      </div>
+
+      <div class="text-center mt-3">
+        <a id="backLink" href="profile.html">Back to Profile</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/edit-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Logs & Firebase cache
+*.log
+firebase-debug.log*
+.firebase/
+.dataconnect
+
+# Firebase project & credentials
+.firebaserc
+js/firebase-config.js
+*firebase-adminsdk*.json
+*service-account*.json
+
+# Environment & dependencies
+.env
+.env.*
+node_modules/
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Toxz Tattoo &amp; Body Piercing</title>
+  <link rel="icon" type="image/x-icon" href="image/toxzlogo.png">
+  <link rel="stylesheet" href="css/base.css?v=16">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="https://kit.fontawesome.com/538907d71c.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section id="login-header" class="login-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 mb-4">
+          <div class="image-wrapper">
+            <div class="banner-display">
+              <h1 class="banner-title">WELCOME BACK</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile-message" class="profile-message">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-12 d-flex align-items-center justify-content-center">
+          <h2>LOGIN</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="login" class="login">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 d-flex align-items-center" id="input-section">
+          <form id="loginForm" class="php-email-form w-100" novalidate>
+            <div id="alertBox"></div>
+
+            <div class="row justify-content-center mt-2">
+              <div class="form-group col-lg-12">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" class="form-control" id="email" name="email" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div class="row justify-content-center mt-2">
+              <div class="form-group col-lg-12">
+                <label class="form-label" for="pass">Password</label>
+                <input type="password" class="form-control" id="pass" name="pass" autocomplete="current-password" required>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button type="submit" id="loginSubmitBtn" class="btn btn-danger">Login</button>
+            </div>
+            <div class="text-center mt-3">
+              <button type="button" id="forgotPasswordBtn" class="btn btn-secondary btn-sm">Forgot Password?</button>
+            </div>
+            <div class="text-center mt-4">
+              <h4><a href="registration.html" class="link-secondary">Don't have an account yet? Sign Up</a></h4>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

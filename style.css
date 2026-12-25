@@ -1,6 +1,3 @@
-/*--------------------------------------------------------------
-# GENERAL
---------------------------------------------------------------*/
 body {
   overflow-y: scroll;
   padding: 0;
@@ -42,9 +39,6 @@ body {
   background: #ffffff;
 }
 
-/*--------------------------------------------------------------
-# NAVIGATION BAR
---------------------------------------------------------------*/
 .navbar {
   justify-content: center;
   width: 100% !important;
@@ -73,12 +67,12 @@ body {
 }
 
 .navbar-nav .nav-item .nav-link:hover {
-  color: #da1e17;
+  color: #b02626;
 }
 
 .navbar-nav .nav-item .dropdown-menu .dropdown-item:hover {
-  background-color: whitesmoke;
-  color: #da1e17;
+  background-color: rgba(127, 19, 19, 0.35);
+  color: #f5f5f5;
 }
 
 .navbar-nav .nav-item .dropdown-menu .dropdown-item {
@@ -102,15 +96,13 @@ body {
 }
 
 .navbar-nav .nav-item .btn-login:hover {
-  border: 1px solid #da1e17;
-  color: #da1e17;
+  border: 1px solid #7f1313;
+  color: #b02626;
 }
 
-/*--------------------------------------------------------------
-# FOOTER
---------------------------------------------------------------*/
 #footer {
-  background: #da1e17;
+  background: #140707;
+  border-top: 1px solid rgba(127, 19, 19, 0.45);
   padding: 0 0 7px 0;
   color: #fff;
   font-size: 17px;
@@ -122,16 +114,16 @@ body {
 }
 
 #footer .footer-top {
-  background-image: url(image/footer-bg.png);
+  background-image: url(image/footer-bg.webp);
   border-bottom: 1px solid #222222;
-  padding: 60px 0 30px 0;
+  padding: 26px 0 14px 0;
 }
 
 #footer .footer-top .footer-info,
 #footer .footer-top .footer-links {
   margin-bottom: 0px;
-  padding-right: 20px; /* Add some padding to the right */
-  flex: 1; /* Allow columns to take equal space */
+  padding-right: 20px;
+  flex: 1;
 }
 
 #footer .footer-top .footer-info h4,
@@ -140,7 +132,7 @@ body {
   margin: 0 0 0 0;
   padding: 2px 0 2px 0;
   letter-spacing: 2px;
-  text-shadow: 0 0 10px #da1e17;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 #footer .footer-top .footer-info p,
@@ -169,8 +161,8 @@ body {
 }
 
 #footer .footer-top .social-links a:hover {
-  background: #da1e17;
-  color: #151515;
+  background: #7f1313;
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -215,7 +207,7 @@ body {
 }
 
 #footer .footer-top .footer-links ul a:hover {
-  color: #da1e17;
+  color: #b02626;
   cursor: pointer;
 }
 
@@ -227,8 +219,7 @@ body {
 }
 
 #footer .footer-info .btn-danger {
-  font-size: 14px;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 #footer .footer-links .nav-item {
@@ -271,43 +262,42 @@ body {
   }
 }
 
-/*--------------------------------------------------------------
-# BACK TO TOP
---------------------------------------------------------------*/
 #back-to-top {
   display: none;
   position: fixed;
   bottom: 20px;
   right: 20px;
   z-index: 99;
-  border: none;
   outline: none;
-  background-color: red;
-  color: white;
+  background-color: #18181b;
+  border: 1px solid rgba(155, 28, 28, 0.7);
+  border-radius: 6px;
+  color: #f5f5f5;
   cursor: pointer;
-  padding: 15px;
-  border: #da1e17;
-  box-shadow: 0px 0px 10px #000000;
-  font-size: 15px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #back-to-top:hover {
-  background-color: #ffffff;
-  color: #da1e17;
-  border: px solid #da1e17;
-  box-shadow: 0px 0px 10px #ffffff;
+  background-color: #7f1313;
+  color: #ffffff;
+  border-color: #9b1c1c;
+  transform: translateY(-2px);
 }
 
-/*--------------------------------------------------------------
-# (index) HERO SECTION
---------------------------------------------------------------*/
 #hero {
   width: 100%;
-  min-height: 100vh;
-  background: url("image/bg.png") top center;
+  min-height: 56vh;
+  padding: 112px 0 36px;
+  background: url("image/bg.webp") top center;
   background-size: cover;
   position: relative;
   z-index: 1;
+  align-items: flex-start !important;
 }
 
 #hero:before {
@@ -322,8 +312,14 @@ body {
 
 #hero .container {
   position: relative;
-  padding-top: 74px;
+  padding-top: 0;
   text-align: center;
+}
+
+.hero-banner-img {
+  max-height: 195px;
+  width: auto;
+  object-fit: contain;
 }
 
 #hero h2 {
@@ -352,49 +348,13 @@ body {
   }
 }
 
-.btn-danger {
-  margin-top: 20px;
-  color: whitesmoke;
-  background-color: #da1e17;
-  padding: 10px 30px 10px 30px;
-  /* width: auto; */
-  letter-spacing: 2px;
-  font-size: 18px;
-}
-
-.btn-danger:hover {
-  background-color: whitesmoke;
-  color: #da1e17;
-  box-shadow: 0 0 10px #ffffff, 0 0 13px #ffffff;
-}
-
-.btn-success {
-  margin-top: 20px;
-  color: whitesmoke;
-  background-color: #58a822;
-  padding: 10px 30px 10px 30px;
-  /* width: auto; */
-  letter-spacing: 2px;
-  font-size: 18px;
-}
-
-.btn-success:hover {
-  background-color: whitesmoke;
-  color: #58a822;
-  box-shadow: 0 0 10px #ffffff, 0 0 13px #ffffff;
-}
-
-/*--------------------------------------------------------------
-# (index) VISIT US
---------------------------------------------------------------*/
 .visit-us {
   width: 100%;
   height:100%;
-  margin: 120px 0 90px;
-  background: linear-gradient(-45deg, #da1e17, #970429, #f3621e, #da1e17);
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
-  padding: 25px 10px 40px;
+  margin: 28px 0 0;
+  background: linear-gradient(135deg, #160707 0%, #3d0c0c 50%, #140606 100%);
+  border-top: 1px solid rgba(127, 19, 19, 0.45);
+  padding: 32px 10px 28px;
 }
 
 @keyframes gradient {
@@ -410,8 +370,8 @@ body {
 }
 
 .visit-us .section-title h2{
-  margin: 0 0 30px 0;
-  font-size: 80px;
+  margin: 0 0 18px 0;
+  font-size: 54px;
   text-shadow: 0 0 10px #00000071;
 }
 
@@ -443,8 +403,8 @@ body {
 }
 
 .visit-us .info i:hover {
-  background: #ffffff;
-  color: #da1e17;;
+  background: #7f1313;
+  color: #ffffff;
 }
 
 .visit-us .info p {
@@ -454,7 +414,6 @@ body {
   color: #ffffff;
   font-family: "Oswald";
 }
-
 
 @keyframes animate-loading {
   0% {
@@ -466,17 +425,14 @@ body {
   }
 }
 
-/*--------------------------------------------------------------
-# (index) GALLERY CAROUSEL
---------------------------------------------------------------*/
 .section-title h2 {
-  margin: 80px 0 50px 0;
+  margin: 26px 0 16px 0;
   justify-content: center;
   text-align: center;
-  font-size: 60px;
+  font-size: 42px;
   font-weight: bold;
-  text-shadow: 0 0 10px #da1e17, 0 0 13px #da1e17;
-  letter-spacing: 7px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  letter-spacing: 4px;
 }
 
 .bg-black{
@@ -496,7 +452,7 @@ body {
 }
 
 #prev-icon, #next-icon {
-  color: #da1e17;
+  color: #b02626;
 }
 
 #prev-icon:hover,
@@ -504,22 +460,20 @@ body {
   color: #ffffff;
 }
 
-/*--------------------------------------------------------------
-# (index) SERVICES
---------------------------------------------------------------*/
 .services .icon-box {
   text-align: center;
-  padding: 80px 30px;
-  transition: all ease-in-out 0.3s;
-  background: #141414;
-  border: 2px solid #363636;
+  padding: 24px 20px;
+  transition: all ease-in-out 0.25s;
+  background: #111113;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
 }
 
 .services .icon-box .icon {
   margin: 0 auto;
   width: 70px;
   height: 70px;
-  background: #da1e17;
+  background: #7f1313;
   border-radius: 4px;
   display: flex;
   align-items: center;
@@ -535,13 +489,8 @@ body {
 }
 
 .services .icon-box .icon:hover {
-  background-color: whitesmoke;
+  background-color: #9b1c1c;
 }
-
-.services .icon-box .icon img:hover {
-  filter: invert(0);
-}
-
 
 .services .icon-box h4 {
   font-weight: 700;
@@ -556,7 +505,7 @@ body {
 }
 
 .services .icon-box h4 a:hover {
-  text-shadow: 0 0 10px #da1e17, 0 0 13px #da1e17;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
 .services .icon-box p {
@@ -568,8 +517,8 @@ body {
 }
 
 .services .icon-box:hover {
-  border-color: #fff;
-  box-shadow: 0px 0 25px 0 rgba(255, 255, 255, 0.555);
+  border-color: rgba(155, 28, 28, 0.7);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
   transform: translateY(-10px);
 }
 
@@ -577,76 +526,6 @@ body {
   margin-bottom: 0px;
 }
 
-/*--------------------------------------------------------------
-# (appointment) APPOINTMENT HEADER
---------------------------------------------------------------*/
-#appointment-header {
-  padding-top: 8%;
-  width: 100%;
-  min-height: 50vh;
-  max-height: 70vh;
-  background: url("image/bg.png") top center;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  z-index: 1;
-  margin-bottom: 50px;
-  display: flex;
-  align-items: flex-end;
-}
-
-#appointment-header .container {
-  height: 100%;
-}
-
-#appointment-header .row {
-  height: 100%;
-}
-
-#appointment-header .image-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: 100%;
-}
-
-#appointment-header .image-wrapper img {
-  max-height: 100%;
-  object-fit: contain;
-}
-
-#appointment-header:before {
-  content: "";
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.027) 0%, rgba(0, 0, 0, 0.925) 100%);
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-
-@media (min-width: 1024px) {
-  #appointment-header {
-    background-attachment: fixed;
-  }
-}
-
-@media (max-width: 1024px) {
-  #appointment-header {
-    padding-top: 20%;
-    background-position: center center;
-  }
-
-  #appointment-header img {
-    width: 100%; /* Ensure image scales properly */
-    height: auto; /* Maintain aspect ratio */
-  }
-}
-
-
-/*--------------------------------------------------------------
-# (appointment) APPOINTMENT FORM
---------------------------------------------------------------*/
 #appointment .container {
   position: relative;
 }
@@ -655,14 +534,17 @@ body {
   margin-bottom: 30px;
 }
 
-.appointment .php-email-form {
+.appointment .php-email-form,
+.login .php-email-form,
+.signup .php-email-form {
   width: 100%;
-  border-top: 1px solid #da1e17;
-  border-bottom: 1px solid #da1e17;
-  padding: 30px;
-  background: #000000;
-  font-size: 20px;
-  box-shadow: 0px 0px 10px #da1e17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #7f1313;
+  border-radius: 6px;
+  padding: 28px;
+  background: #111113;
+  font-size: 19px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .appointment .php-email-form .form-group {
@@ -683,7 +565,7 @@ body {
 
 .appointment .php-email-form input:focus,
 .appointment .php-email-form textarea:focus {
-  border-color: #da1e17;
+  border-color: #b02626;
 }
 
 .appointment .php-email-form input {
@@ -718,13 +600,13 @@ body {
 
 .custom-select option:focus {
   background-color: #ffffff;
-  color: #da1e17;
+  color: #b02626;
 }
 
 .custom-select:focus {
   color: #ffffff;
   background-color: black;
-  border-color: #da1e17;
+  border-color: #b02626;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -751,14 +633,11 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1
 }
 
-/*--------------------------------------------------------------
-# (appointment) VISIT US
---------------------------------------------------------------*/
 .visit-us-ap {
-  margin: 120px 0 90px;
+  margin: 48px 0 36px;
   background-color: #000000;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.2'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  padding: 25px 10px 40px;
+  padding: 24px 10px 30px;
 }
 
 @media (min-width: 1024px) {
@@ -768,8 +647,8 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .visit-us-ap .section-title h2{
-  margin: 0 0 30px 0;
-  font-size: 80px;
+  margin: 0 0 18px 0;
+  font-size: 50px;
   text-shadow: 0 0 10px #00000071;
 }
 
@@ -788,7 +667,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 .visit-us-ap .info i {
   font-size: 20px;
-  background: #da1e17;
+  background: #7f1313;
   color: #ffffff;
   float: left;
   width: 55px;
@@ -801,8 +680,8 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .visit-us-ap .info i:hover {
-  background: #ffffff;
-  color: #da1e17;;
+  background: #9b1c1c;
+  color: #ffffff;
 }
 
 .visit-us-ap .info p {
@@ -812,7 +691,6 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   color: #ffffff;
   font-family: "Oswald";
 }
-
 
 @keyframes animate-loading {
   0% {
@@ -824,91 +702,22 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   }
 }
 
-/*--------------------------------------------------------------
-# (login) LOGIN HEADER
---------------------------------------------------------------*/
-#login-header {
-  padding-top: 10%;
-  width: 100%;
-  min-height: 50vh;
-  max-height: 70vh;
-  background: url("image/bg.png") top center;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0px;
-  display: flex;
-  align-items: flex-end;
-}
-
-#login-header .container {
-  height: 100%;
-}
-
-#login-header .row {
-  height: 100%;
-}
-
-#login-header .image-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: 100%;
-}
-
-#login-header .image-wrapper img {
-  max-height: 100%;
-  object-fit: contain;
-}
-
-#login-header:before {
-  content: "";
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.027) 0%, rgba(0, 0, 0, 0.925) 100%);
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-
-@media (min-width: 1024px) {
-  #login-header {
-    background-attachment: fixed;
-  }
-}
-
-@media (max-width: 1024px) {
-  #login-header {
-    padding-top: 20%;
-    background-position: center center;
-  }
-
-  #login-header img {
-    width: 100%;
-    height: auto;
-  }
-}
-
-/*--------------------------------------------------------------
-# (login) LOGIN FORM
---------------------------------------------------------------*/
 .login {
   width: 100%;
   position: relative;
   z-index: 1;
-  margin-bottom: 120px;;
+  margin-bottom: 48px;
 }
 
 .login .php-email-form {
-  margin-top: 13%;
+  margin-top: 32px;
   width: 100%;
-  border-top: 1px solid #da1e17;
-  border-bottom: 1px solid #da1e17;
-  padding: 50px;
+  border-top: 1px solid #7f1313;
+  border-bottom: 1px solid #7f1313;
+  padding: 30px;
   background: #000000;
   font-size: 20px;
-  box-shadow: 0px 0px 10px #da1e17;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 .login .php-email-form .form-label {
@@ -922,7 +731,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .link-secondary:hover {
-  color: #da1e17;
+  color: #b02626;
 }
 
 .login .php-email-form .form-group {
@@ -943,98 +752,29 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 .login .php-email-form input:focus,
 .login .php-email-form textarea:focus {
-  border-color: #da1e17;
+  border-color: #b02626;
 }
 
 .login .php-email-form input {
   height: 45px;
 }
 
-/*--------------------------------------------------------------
-# (registration) SIGNUP HEADER
---------------------------------------------------------------*/
-#signup-header {
-  padding-top: 10%;
-  width: 100%;
-  min-height: 50vh;
-  max-height: 70vh;
-  background: url("image/bg.png") top center;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0px;
-  display: flex;
-  align-items: flex-end;
-}
-
-#signup-header .container {
-  height: 100%;
-}
-
-#signup-header .row {
-  height: 100%;
-}
-
-#signup-header .image-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: 100%;
-}
-
-#signup-header .image-wrapper img {
-  max-height: 100%;
-  object-fit: contain;
-}
-
-#signup-header:before {
-  content: "";
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.027) 0%, rgba(0, 0, 0, 0.925) 100%);
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-
-@media (min-width: 1024px) {
-  #signup-header {
-    background-attachment: fixed;
-  }
-}
-
-@media (max-width: 1024px) {
-  #signup-header {
-    padding-top: 20%;
-    background-position: center center;
-  }
-
-  #signup-header img {
-    width: 100%;
-    height: auto;
-  }
-}
-
-/*--------------------------------------------------------------
-# (registration) SIGNUP FORM
---------------------------------------------------------------*/
 .signup {
   width: 100%;
   position: relative;
   z-index: 1;
-  margin-bottom: 120px;;
+  margin-bottom: 48px;
 }
 
 .signup .php-email-form {
-  margin-top: 10%;
+  margin-top: 32px;
   width: 100%;
-  border-top: 1px solid #da1e17;
-  border-bottom: 1px solid #da1e17;
-  padding: 50px;
+  border-top: 1px solid #7f1313;
+  border-bottom: 1px solid #7f1313;
+  padding: 30px;
   background: #000000;
   font-size: 20px;
-  box-shadow: 0px 0px 10px #da1e17;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 .signup .php-email-form .form-label {
@@ -1048,7 +788,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .link-secondary:hover {
-  color: #da1e17;
+  color: #b02626;
 }
 
 .signup .php-email-form .form-group {
@@ -1069,149 +809,19 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 .signup .php-email-form input:focus,
 .signup .php-email-form textarea:focus {
-  border-color: #da1e17;
+  border-color: #b02626;
 }
 
 .login .php-email-form input {
   height: 45px;
 }
 
-/*--------------------------------------------------------------
-# (profile) PROFILE HEADER
---------------------------------------------------------------*/
-#profile-header {
-  padding-top: 10%;
-  width: 100%;
-  min-height: 50vh;
-  max-height: 70vh;
-  background: url("image/bg.png") top center;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0px;
-  display: flex;
-  align-items: flex-end;
-}
-
-#profile-header .container {
-  height: 100%;
-}
-
-#profile-header .row {
-  height: 100%;
-}
-
-#profile-header .image-wrapper {
-  display: flex;
-  align-items: flex-end;
-  height: 100%;
-}
-
-#profile-header:before {
-  content: "";
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.027) 0%, rgba(0, 0, 0, 0.925) 100%);
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-
-#profile-header .welcome-back {
-  justify-content: left;
-  margin: 0%;
-  padding: 0;
-}
-
-@media (min-width: 1024px) {
-  #profile-header {
-    background-attachment: fixed;
-  }
-}
-
-@media (max-width: 1024px) {
-  #profile-header {
-    padding-top: 20%;
-    background-position: center center;
-  }
-
-  #profile-header img {
-    width: 100%;
-    height: auto;
-  }
-}
-
-#profile-header .avatar {
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  justify-content: center;
-}
-
-#profile-header.image-wrapper img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 100%;;
-  border-radius: 50%;
-}
-
-@media (max-width: 1200px) {
-  #profile-header .image-wrapper .avatar{
-    max-height: 230px;
-    max-width: 230px;
-  }
-}
-
-@media (max-width: 992px) {
-  #profile-header .image-wrapper .avatar{
-    max-height: 150px;
-    max-width: 190px;
-  }
-}
-
-@media (max-width: 757px) {
-  #profile-header .image-wrapper .avatar{
-    max-height: 150px;
-    max-width: 150px;
-  }
-}
-
-@media (max-width: 699px) {
-  #profile-header .image-wrapper .avatar{
-    max-height: 150px;
-    max-width: 150px;
-  }
-}
-
-@media (max-width: 576px) {
-  #profile-header .image-wrapper .avatar {
-    max-height: 130px;
-    max-width: 130px;
-    justify-content: center;
-  }
-
-  #profile-header .row {
-    justify-content: center;
-  }
-
-  #profile-header .col-sm-12 {
-    justify-content: center;
-    display: flex;
-  }
-}
-
-
-/*--------------------------------------------------------------
-# (profile) PROFILE SIDENAV
---------------------------------------------------------------*/
 .profile-sidenav {
   width: 100%;
   position: relative;
   z-index: 1;
-  margin-bottom: 120px;
-  margin-top: 3%;
+  margin-bottom: 48px;
+  margin-top: 24px;
 }
 
 .profile-sidenav .container {
@@ -1220,13 +830,14 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 .profile-sidenav .profile-controls {
   width: 100%;
-  border-top: 1px solid #da1e17;
-  border-bottom: 1px solid #da1e17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #7f1313;
+  border-radius: 6px;
   padding: 20px;
-  background: #000000;
+  background: #111113;
   font-size: 20px;
   box-sizing: border-box;
-  box-shadow: 0px 0px 10px #da1e17;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .sidenav, .sidenav2 {
@@ -1248,17 +859,18 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 .navlink:hover, .navlink2:hover,
 .navlink a:hover, .navlink2 a:hover   {
-  color: #da1e17;
+  color: #b02626;
 }
 
 .profile-sidenav .profile-details {
   width: 100%;
-  border-top: 1px solid #da1e17;
-  border-bottom: 1px solid #da1e17;
-  padding: 30px;
-  background: #000000;
-  font-size: 19px;
-  box-shadow: 0px 0px 10px #da1e17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #7f1313;
+  border-radius: 6px;
+  padding: 28px;
+  background: #111113;
+  font-size: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   box-sizing: border-box;
   font-family: "Oswald";
 }
@@ -1271,7 +883,6 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   list-style-type: none;
 }
 
-/* CSS for responsive button */
 #btn-profile {
   width: 100%;
   max-width: 100%;
@@ -1283,14 +894,11 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   }
 }
 
-/*--------------------------------------------------------------
-# (profile) PROFILE MESSAGE
---------------------------------------------------------------*/
-
 #profile-message {
-  padding: 10px 0px 0px;
-  background: linear-gradient(-45deg, #da1e17, #970429, #f3621e, #da1e17);
-  animation: gradient 15s ease infinite;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #160707 0%, #3d0c0c 50%, #140606 100%);
+  border-top: 1px solid rgba(127, 19, 19, 0.45);
+  border-bottom: 1px solid rgba(127, 19, 19, 0.45);
   letter-spacing: 3px;
 }
 
@@ -1310,71 +918,19 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   font-size: 25px;
 }
 
-/*--------------------------------------------------------------
-# (manage user) MANAGE HEADER
---------------------------------------------------------------*/
 #manage-header {
-  padding-top: 8%;
-  width: 100%;
-  min-height: 50vh;
-  max-height: 70vh;
-  background-color: #da1e17;
+  background-color: #2b0909;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.2'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  position: relative;
-  z-index: 1;
-  margin-bottom: 50px;
-  display: flex;
-  align-items: flex-end;
-}
-
-#manage-header .container {
-  height: 100%;
-}
-
-#manage-header .row {
-  height: 100%;
-}
-
-@media (min-width: 1024px) {
-  #manage-header {
-    background-attachment: fixed;
-  }
+  margin-bottom: 40px;
 }
 
 #manage-header h1 {
-  font-size: 170px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+  font-size: clamp(48px, 8vw, 110px);
+  text-align: center;
+  margin: 0;
   text-shadow: 0 0 10px #000000bb;
 }
 
-@media (max-width: 476px) {
-  #manage-header h1 {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 739px) {
-  #manage-header h1 {
-    font-size: 80px;
-  }
-}
-
-@media (max-width: 980px) {
-  #manage-header h1 {
-    font-size: 90px;
-  }
-}
-
-.manage-header h1 {
-  text-align: center;
-  margin-top: 20px;
-}
-
-/*--------------------------------------------------------------
-# (manage user) MANAGE DISPLAY TABLE
---------------------------------------------------------------*/
 .search-bar {
   padding-top: 2%;
   max-width: 90%;
@@ -1386,10 +942,10 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   margin-top: 5px;
   padding: 0;
   font-size: 18px;
-  border: 1px solid #da1e17;
+  border: 1px solid #7f1313;
   border-radius: 5px;
   font-family: "Oswald";
-  background-color: #1b1b1b; 
+  background-color: #1b1b1b;
 }
 
 #userTable {
@@ -1468,144 +1024,26 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   margin: 5px 0;
 }
 
-.btn-delete {
-  margin: 0;
-  color: whitesmoke;
-  background-color: #da1e17;
-  padding: 5px 10px 5px 10px;
-  font-size: 15px;
-  letter-spacing: 0;
-}
-
-.btn-delete:hover {
-  background-color: whitesmoke;
-  color: #da1e17;
-  box-shadow: none;
-}
-
-.btn-edit {
-  margin: 0;
-  color: #da1e17;
-  background-color: whitesmoke;
-  padding: 5px 10px 5px 10px;
-  font-size: 15px;
-  letter-spacing: 0;
-  border-color: #ffffff;
-}
-
-.btn-edit:hover {
-  background-color: #da1e17;
-  color: whitesmoke;
-  border-color: #da1e17;
-}
-
-.btn-back {
-  margin: 0;
-  color: #ffffff;
-  background-color: #363535;
-  padding: 10px 20px 10px 20px;
-  font-size: 20px;
-  letter-spacing: 0;
-  border-color: #ffffff;
-}
-
-.btn-back:hover {
-  background-color: #1b1b1b;
-  color: whitesmoke;
-}
-
-.search-btn {
-  padding: 10px 20px 30px 20px;
-}
-
-/*--------------------------------------------------------------
-# (services & gallery) TATTOO HEADER
---------------------------------------------------------------*/
-#tattoo-header {
-  padding-top: 10%;
-  width: 100%;
-  min-height: 60vh;
-  max-height: 70vh;
-  background: url("image/bg.png") top center;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0px;
-  display: flex;
-  align-items: flex-end;
-}
-
-#tattoo-header .container {
-  height: 100%;
-}
-
-#tattoo-header .row {
-  height: 100%;
-}
-
-#tattoo-header .image-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  height: 100%;
-}
-
-#tattoo-header .image-wrapper img {
-  max-height: 100%;
-  object-fit: contain;
-}
-
-#tattoo-header:before {
-  content: "";
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.027) 0%, rgba(0, 0, 0, 0.925) 100%);
-  position: absolute;
-  bottom: 0;
-  top: 0;
-  left: 0;
-  right: 0;
-}
-
-@media (min-width: 1024px) {
-  #tattoo-header {
-    background-attachment: fixed;
-  }
-}
-
-@media (max-width: 1024px) {
-  #tattoo-header {
-    padding-top: 20%;
-    background-position: center center;
-  }
-
-  #tattoo-header img {
-    width: 100%;
-    height: auto;
-  }
-}
-
-/*--------------------------------------------------------------
-# (services & gallery) TATTOO CONTENT
---------------------------------------------------------------*/
 .tattoo {
   width: 100%;
   position: relative;
   z-index: 1;
-  margin-bottom: 120px;;
+  margin-bottom: 28px;
 }
 
 .tattoo p {
   width: 100%;
-  border-top: 1px solid #da1e17;
-  border-bottom: 1px solid #da1e17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #7f1313;
+  border-radius: 6px;
   height: 100%;
-  padding: 20px 30px 10px;
-  background: #000000;
-  font-size: 20px;
-  box-shadow: 0px 0px 10px #da1e17;
+  padding: 24px 28px;
+  background: #111113;
+  font-size: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   font-family: "Oswald";
-  letter-spacing: 1px;
-  line-height: 30px;
+  letter-spacing: 0.5px;
+  line-height: 28px;
 }
 
 .tattoo #service-section {
@@ -1614,10 +1052,10 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 .tattoo .btn-container {
   width: 100%;
-  border-top: 1px solid #b8b8b8;
-  border-bottom: 1px solid #b8b8b8;
-  padding: 30px;
-  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 22px;
+  background: #111113;
   font-family: "Bebas Neue";
 }
 
@@ -1636,22 +1074,17 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   text-align: center;
 }
 
-/*--------------------------------------------------------------
-# (services & gallery) TATTOO GALLERY
---------------------------------------------------------------*/
 .tattoo-title {
   width: 100%;
-  height:100%;
-  margin: 0px 0 90px;
-  background-color: #000000;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.2'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  padding: 25px 10px 25px;
+  margin: 8px 0 18px;
+  background: transparent;
+  padding: 0;
 }
 
-.tattoo-title .section-title h2{
-  margin: 0 0 0 0;
-  font-size: 60px;
-  text-shadow: 0 0 10px #00000071;
+.tattoo-title .section-title h2 {
+  margin: 0;
+  font-size: 42px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
 @media (min-width: 1024px) {
@@ -1662,8 +1095,8 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Adjusted to ensure three images per row */
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
 }
 
 .gallery-item {
@@ -1682,7 +1115,6 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   object-fit: cover;
 }
 
-
 @media (max-width: 768px) {
   .gallery-item {
       flex-basis: calc(50% - 10px);
@@ -1693,4 +1125,106 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   .gallery-item {
       flex-basis: 100%;
   }
+}
+
+.page-section-spacer {
+  padding-top: 96px;
+  padding-bottom: 48px;
+}
+
+.btn-custom {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.edit_form,
+.upload_form,
+.faq-box {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid #7f1313;
+  border-radius: 6px;
+  background-color: #111113;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.edit_form {
+  padding: 32px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.upload_form {
+  padding: 32px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.upload_form form label {
+  display: block;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.upload_form form input[type="text"],
+.upload_form form input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+
+.upload-card {
+  border: 1px solid #7f1313;
+  border-radius: 10px;
+  padding: 35px;
+  background-color: #b02626;
+  color: #fff;
+  text-align: center;
+  margin: 15px 0;
+  transition: all 0.25s ease;
+}
+
+.upload-card:hover {
+  background-color: #18181b;
+  color: #f5f5f5;
+  border-color: #9b1c1c;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.faq-box {
+  padding: 30px;
+  margin-top: 25px;
+  border-top: 1px solid #7f1313;
+  border-bottom: 1px solid #7f1313;
+  box-shadow: 0 0 10px #7f1313;
+  width: 100%;
+}
+
+.status-accepted {
+  background-color: rgba(22, 101, 52, 0.35);
+  color: #86efac;
+}
+
+.status-rejected {
+  background-color: rgba(127, 19, 19, 0.45);
+  color: #fca5a5;
+}
+
+.status-pending {
+  background-color: rgba(146, 64, 14, 0.35);
+  color: #fde68a;
+}
+
+.admin-table {
+  font-family: "Oswald", sans-serif;
+  color: #fff;
+}
+
+.admin-table th {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  background-color: #000;
 }

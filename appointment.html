@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule Your Appointment | Toxz Tattoo &amp; Body Piercing</title>
+  <link rel="icon" type="image/x-icon" href="image/toxzlogo.png">
+  <link rel="stylesheet" href="css/base.css?v=16">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="https://kit.fontawesome.com/538907d71c.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section id="appointment-header" class="appointment-header mb-4">
+    <div class="container">
+      <div class="row justify-content-start">
+        <div class="col-lg-12">
+          <div class="image-wrapper">
+            <div class="banner-display">
+              <h1 class="banner-title">APPOINTMENT</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appointment" class="appointment">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 d-flex align-items-center" id="input-section">
+          <form id="appointmentForm" class="php-email-form w-100">
+            <div id="alertBox"></div>
+
+            <div class="row">
+              <div class="form-group col-md-4">
+                <label for="service">Service:</label>
+                <select class="form-control custom-select" id="service" name="service">
+                  <option value="Tattoo">Tattoo</option>
+                  <option value="Piercing">Piercing</option>
+                  <option value="Tattoo Consultation">Tattoo Consultation</option>
+                </select>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="date">Appointment Date:</label>
+                <input type="date" class="form-control" id="date" name="date" required>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="time">Time (10:00 AM – 8:00 PM):</label>
+                <input type="time" class="form-control" name="time" id="time" min="10:00" max="20:00" required>
+              </div>
+            </div>
+
+            <div id="tattooFields" class="service-fields-group">
+              <div class="row">
+                <div class="form-group col-md-6">
+                  <label for="placement">Body Placement:</label>
+                  <select class="form-control custom-select" id="placement" name="placement">
+                    <option value="Forearm">Forearm</option>
+                    <option value="Upper Arm / Sleeve">Upper Arm / Sleeve</option>
+                    <option value="Chest">Chest</option>
+                    <option value="Back">Back</option>
+                    <option value="Rib / Side">Rib / Side</option>
+                    <option value="Leg / Calf">Leg / Calf</option>
+                    <option value="Hand / Neck">Hand / Neck</option>
+                    <option value="Other">Other (specify in notes)</option>
+                  </select>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="tattooSize">Approximate Size:</label>
+                  <select class="form-control custom-select" id="tattooSize" name="tattooSize">
+                    <option value="Small (< 3 inches)">Small (&lt; 3 inches)</option>
+                    <option value="Medium (3–6 inches)">Medium (3–6 inches)</option>
+                    <option value="Large (6–10 inches)">Large (6–10 inches)</option>
+                    <option value="Half / Full Sleeve or Backpiece">Half / Full Sleeve or Backpiece</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="form-group col-md-6">
+                  <label for="tattooStyle">Tattoo Style:</label>
+                  <select class="form-control custom-select" id="tattooStyle" name="tattooStyle">
+                    <option value="Black & Grey">Black &amp; Grey</option>
+                    <option value="Color">Color</option>
+                    <option value="Realism">Realism</option>
+                    <option value="Traditional / Neo-Traditional">Traditional / Neo-Traditional</option>
+                    <option value="Fine Line / Minimalist">Fine Line / Minimalist</option>
+                    <option value="Cover-up">Cover-up</option>
+                  </select>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="budget">Estimated Budget:</label>
+                  <select class="form-control custom-select" id="budget" name="budget">
+                    <option value="Flexible / Need Quote">Flexible / Need Quote</option>
+                    <option value="Under ₱2,000">Under ₱2,000</option>
+                    <option value="₱2,000 – ₱5,000">₱2,000 – ₱5,000</option>
+                    <option value="₱5,000 – ₱10,000">₱5,000 – ₱10,000</option>
+                    <option value="₱10,000+">₱10,000+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="referenceImage">Reference Image (Optional — JPG, PNG, WebP):</label>
+                <input type="file" class="form-control-file" id="referenceImage" name="referenceImage" accept=".jpg,.jpeg,.png,.webp">
+                <div id="refPreview"></div>
+              </div>
+            </div>
+
+            <div id="piercingFields" class="service-fields-group d-none">
+              <div class="row">
+                <div class="form-group col-md-6">
+                  <label for="piercingArea">Piercing Type / Area:</label>
+                  <select class="form-control custom-select" id="piercingArea" name="piercingArea">
+                    <option value="Earlobe">Earlobe</option>
+                    <option value="Helix / Cartilage">Helix / Cartilage</option>
+                    <option value="Nose / Nostril">Nose / Nostril</option>
+                    <option value="Septum">Septum</option>
+                    <option value="Eyebrow">Eyebrow</option>
+                    <option value="Lip">Lip</option>
+                    <option value="Navel / Belly">Navel / Belly</option>
+                    <option value="Other">Other (specify in notes)</option>
+                  </select>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="jewelryPref">Jewelry Preference:</label>
+                  <select class="form-control custom-select" id="jewelryPref" name="jewelryPref">
+                    <option value="Decide at Studio">Decide at Studio</option>
+                    <option value="Studio Titanium">Studio Titanium</option>
+                    <option value="Studio Surgical Steel">Studio Surgical Steel</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="form-group col-md-6">
+                <label for="firstTime">Is this your first tattoo / piercing?</label>
+                <select class="form-control custom-select" id="firstTime" name="firstTime">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+              <div class="form-group col-md-6">
+                <label for="paymentMethod">Preferred Mode of Payment:</label>
+                <select class="form-control custom-select" id="paymentMethod" name="paymentMethod">
+                  <option value="Cash">Cash</option>
+                  <option value="GCash">GCash</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group mt-2">
+              <label for="message">Design Idea, Notes, or Skin/Health Info:</label>
+              <textarea class="form-control" id="message" name="message" rows="4" placeholder="Describe your idea, exact placement details, or any allergies/skin sensitivities..." required></textarea>
+            </div>
+
+            <div class="form-group mt-3">
+              <label class="booking-consent">
+                <input type="checkbox" id="consentCheck" required>
+                <span>I confirm that I am 18 years or older (or accompanied by a parent/guardian with valid ID) and agree to arrive well-rested and alcohol-free.</span>
+              </label>
+            </div>
+
+            <div class="text-center mt-4">
+              <button class="btn btn-danger" id="bookSubmitBtn" type="submit">BOOK APPOINTMENT</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/appointment.js"></script>
+</body>
+</html>

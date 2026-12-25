@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tattoo Upload | Admin</title>
+  <link rel="icon" type="image/x-icon" href="image/toxzlogo.png">
+  <link rel="stylesheet" href="css/base.css?v=16">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="https://kit.fontawesome.com/538907d71c.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container page-section-spacer">
+    <div class="upload_form text-center">
+      <h1 class="mb-3">Upload File in Tattoo</h1>
+      <div id="alertBox"></div>
+
+      <form id="uploadForm" data-category="tattoo" autocomplete="off">
+        <label for="name">Name:</label>
+        <input type="text" class="form-control" name="name" id="name" required>
+
+        <label for="image">Image (JPG, PNG, WebP, max 5 MB):</label>
+        <input type="file" class="form-control-file" name="image" id="image" accept=".jpg,.jpeg,.png,.webp" required>
+
+        <button type="submit" id="uploadSubmitBtn" class="btn btn-danger mt-4">Submit</button>
+      </form>
+
+      <div class="mt-4">
+        <a href="gallery-upload.html" class="btn btn-secondary btn-back">Go Back</a>
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <h3 class="text-center mb-3">Tattoo Gallery Items</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered admin-table text-center">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Image</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="uploadedGalleryBody">
+            <tr><td colspan="4">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/gallery-upload.js"></script>
+</body>
+</html>
