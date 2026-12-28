@@ -1,8 +1,12 @@
 import { initLayout } from "../ui/layout.js";
 import { initLightbox } from "../ui/components.js";
 import { requireAuth } from "../services/auth-service.js";
-import { subscribeUserBookings, formatBookingDetailsHtml } from "../services/booking-service.js";
-import { escapeHtml, showAlert, formatFirebaseError } from "../ui/helpers.js";
+import {
+  subscribeUserBookings,
+  cancelBooking,
+  formatBookingDetailsHtml
+} from "../services/booking-service.js";
+import { escapeHtml, showAlert, showToast, formatFirebaseError } from "../ui/helpers.js";
 
 initLayout();
 
@@ -33,13 +37,19 @@ requireAuth("login.html").then((session) => {
 
       const rowsHtml = bookings
         .map((b) => {
+          const status = b.status || "Pending";
+          const actionHtml =
+            status === "Pending"
+              ? `<button class="btn btn-secondary btn-sm" data-cancel-id="${escapeHtml(b.id)}">Cancel</button>`
+              : `<span class="text-muted small">—</span>`;
           return `
             <tr>
               <td>${escapeHtml(b.id.slice(0, 8))}</td>
               <td>${escapeHtml(b.bookService)}</td>
               <td>${escapeHtml(b.bookDate)}<br>${escapeHtml(b.bookTime)}</td>
               <td>${formatBookingDetailsHtml(b, escapeHtml)}</td>
-              <td class="${getStatusClass(b.status)} font-weight-bold text-center">${escapeHtml(b.status || "Pending")}</td>
+              <td class="${getStatusClass(status)} font-weight-bold text-center">${escapeHtml(status)}</td>
+              <td class="text-center">${actionHtml}</td>
             </tr>`;
         })
         .join("");
@@ -55,6 +65,7 @@ requireAuth("login.html").then((session) => {
                 <th>Schedule</th>
                 <th>Booking Details</th>
                 <th>Status</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -66,6 +77,22 @@ requireAuth("login.html").then((session) => {
         </div>`;
 
       initLightbox(".booking-ref-thumb");
+
+      container.querySelectorAll("button[data-cancel-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Cancel this pending appointment?")) return;
+          btn.disabled = true;
+          btn.textContent = "Cancelling...";
+          try {
+            await cancelBooking(btn.dataset.cancelId);
+            showToast("Appointment cancelled.", "info");
+          } catch (err) {
+            showAlert(alertBox, formatFirebaseError(err));
+            btn.disabled = false;
+            btn.textContent = "Cancel";
+          }
+        });
+      });
     },
     (err) => showAlert(alertBox, formatFirebaseError(err))
   );

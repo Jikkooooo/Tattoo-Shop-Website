@@ -17,10 +17,10 @@ const MAX_FIRESTORE_DATA_URL_LENGTH = 900_000;
 
 const LOCAL_FALLBACK_GALLERY = {
   tattoo: [
-    { id: "sample-t1", name: "Tattoo Work 1", imageUrl: "gallery/tattoo/665bcab339b99.webp", isSample: true },
-    { id: "sample-t2", name: "Tattoo Work 2", imageUrl: "gallery/tattoo/665bcae718292.webp", isSample: true },
-    { id: "sample-t3", name: "Tattoo Work 3", imageUrl: "gallery/tattoo/665bcb2707efc.webp", isSample: true },
-    { id: "sample-t4", name: "Tattoo Work 4", imageUrl: "gallery/tattoo/665bcc07d0703.webp", isSample: true }
+    { id: "sample-t1", name: "Compass & Whale", style: "Fine Line", imageUrl: "gallery/tattoo/665bcab339b99.webp", isSample: true },
+    { id: "sample-t2", name: "Color Rose Piece", style: "Color", imageUrl: "gallery/tattoo/665bcae718292.webp", isSample: true },
+    { id: "sample-t3", name: "Geometric Lion", style: "Black & Grey", imageUrl: "gallery/tattoo/665bcb2707efc.webp", isSample: true },
+    { id: "sample-t4", name: "Botanical Silhouette", style: "Fine Line", imageUrl: "gallery/tattoo/665bcc07d0703.webp", isSample: true }
   ],
   piercing: [
     { id: "sample-p1", name: "Piercing Work 1", imageUrl: "gallery/piercing/665bc7c992721.webp", isSample: true },
@@ -113,7 +113,7 @@ export async function getGalleryItems(category) {
   }
 }
 
-export async function uploadGalleryImage({ category, name, file }) {
+export async function uploadGalleryImage({ category, name, style = "", file }) {
   if (!["tattoo", "piercing"].includes(category)) {
     throw new Error("Invalid gallery category.");
   }
@@ -132,6 +132,7 @@ export async function uploadGalleryImage({ category, name, file }) {
   const item = {
     category,
     name: name.trim(),
+    style: style.trim(),
     imageUrl,
     createdAt: serverTimestamp()
   };

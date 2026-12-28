@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   addDoc,
+  deleteDoc,
   getDocs,
   updateDoc,
   query,
@@ -181,6 +182,10 @@ export async function updateBookingStatus(bookingId, status) {
     status,
     updatedAt: serverTimestamp()
   });
+}
+
+export async function cancelBooking(bookingId) {
+  await deleteDoc(doc(db, "bookings", bookingId));
 }
 
 export function formatBookingDetailsHtml(booking, escapeHtml) {

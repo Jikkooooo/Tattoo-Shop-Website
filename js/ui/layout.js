@@ -43,14 +43,17 @@ function saveCachedUiSession(uiSession) {
 
 function currentPageName() {
   const path = window.location.pathname.split("/").pop();
-  return path || "index.html";
+  if (!path) return "index.html";
+  return path.endsWith(".html") ? path : `${path}.html`;
 }
 
 function renderNavbar(uiSession) {
   const page = currentPageName();
   const isActive = (target) => (page === target ? " active" : "");
-  const isGalleryActive = page === "tattoo.html" || page === "piercing.html" ? " active" : "";
-  const isServicesActive = page === "consultation.html" ? " active" : "";
+  const isServicesActive =
+    page === "tattoo.html" || page === "piercing.html" || page === "consultation.html"
+      ? " active"
+      : "";
 
   const authNav = uiSession
     ? `
@@ -80,21 +83,12 @@ function renderNavbar(uiSession) {
         </button>
         <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
           <ul class="navbar-nav align-items-center">
-            <li class="nav-item">
-              <a class="nav-link${isActive("index.html")}" href="index.html">HOME</a>
-            </li>
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle${isGalleryActive}" href="#" id="navGalleryDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">GALLERY</a>
-              <div class="dropdown-menu" aria-labelledby="navGalleryDropdown">
-                <a class="dropdown-item" href="tattoo.html">TATTOO</a>
-                <a class="dropdown-item" href="piercing.html">PIERCING</a>
-              </div>
-            </li>
+            ${authNav}
             <li class="nav-item">
               <a class="nav-link${isActive("about.html")}" href="about.html">ABOUT</a>
             </li>
             <li class="nav-item">
-              <a href="index.html"><img src="image/toxzlogo.webp" width="60" alt="Toxz Logo" decoding="async"></a>
+              <a href="index.html" title="Home"><img src="image/toxzlogo.webp" width="60" alt="Toxz Logo" decoding="async"></a>
             </li>
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle${isServicesActive}" href="#" id="navServicesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SERVICES</a>
@@ -107,7 +101,6 @@ function renderNavbar(uiSession) {
             <li class="nav-item">
               <a class="nav-link${isActive("faqs.html")}" href="faqs.html">FAQ</a>
             </li>
-            ${authNav}
           </ul>
         </div>
       </div>
@@ -147,13 +140,6 @@ function renderFooter(uiSession) {
               <ul>
                 <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
                 <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle" href="#" id="footerGalleryDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">GALLERY</a>
-                  <div class="dropdown-menu" aria-labelledby="footerGalleryDropdown">
-                    <a class="dropdown-item" href="tattoo.html">TATTOO</a>
-                    <a class="dropdown-item" href="piercing.html">PIERCING</a>
-                  </div>
-                </li>
-                <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" id="footerServicesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SERVICES</a>
                   <div class="dropdown-menu" aria-labelledby="footerServicesDropdown">
                     <a class="dropdown-item" href="tattoo.html">TATTOO</a>
@@ -161,8 +147,8 @@ function renderFooter(uiSession) {
                     <a class="dropdown-item" href="consultation.html">TATTOO CONSULTATION</a>
                   </div>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="faqs.html">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link" href="about.html">ABOUT</a></li>
+                <li class="nav-item"><a class="nav-link" href="faqs.html">FAQ</a></li>
               </ul>
             </div>
 

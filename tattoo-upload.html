@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tattoo Upload | Admin</title>
   <link rel="icon" type="image/x-icon" href="image/toxzlogo.png">
-  <link rel="stylesheet" href="css/base.css?v=16">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="css/base.css?v=25">
+  <link rel="stylesheet" href="style.css?v=25">
   <script src="https://kit.fontawesome.com/538907d71c.js" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,15 @@
       <form id="uploadForm" data-category="tattoo" autocomplete="off">
         <label for="name">Name:</label>
         <input type="text" class="form-control" name="name" id="name" required>
+
+        <label for="style">Style Tag:</label>
+        <select class="form-control custom-select" name="style" id="style">
+          <option value="Black & Grey">Black &amp; Grey</option>
+          <option value="Color">Color</option>
+          <option value="Realism">Realism</option>
+          <option value="Fine Line">Fine Line</option>
+          <option value="Traditional">Traditional</option>
+        </select>
 
         <label for="image">Image (JPG, PNG, WebP, max 5 MB):</label>
         <input type="file" class="form-control-file" name="image" id="image" accept=".jpg,.jpeg,.png,.webp" required>

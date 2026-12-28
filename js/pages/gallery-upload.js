@@ -65,6 +65,7 @@ form?.addEventListener("submit", async (e) => {
   clearAlert(alertBox);
 
   const name = form.name.value.trim();
+  const style = form.style ? form.style.value : "";
   const file = form.image.files[0];
 
   if (!name) return showAlert(alertBox, "Please enter an image name.");
@@ -74,7 +75,7 @@ form?.addEventListener("submit", async (e) => {
   submitBtn.textContent = "Uploading...";
 
   try {
-    await uploadGalleryImage({ category, name, file });
+    await uploadGalleryImage({ category, name, style, file });
     showAlert(alertBox, "Image uploaded successfully!", "success");
     form.reset();
     await refreshGalleryTable();

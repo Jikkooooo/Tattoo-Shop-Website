@@ -1,5 +1,7 @@
 import { initLayout } from "../ui/layout.js";
 import { requireAuth } from "../services/auth-service.js";
+import { getPendingFutureBookings, getAcceptedBookings } from "../services/booking-service.js";
+import { getAllUsers } from "../services/user-service.js";
 import { escapeHtml } from "../ui/helpers.js";
 
 initLayout();
@@ -8,6 +10,43 @@ const avatarEl = document.getElementById("profileAvatar");
 const controlsEl = document.getElementById("profileControls");
 const bookCtaEl = document.getElementById("profileBookCta");
 const detailsEl = document.getElementById("profileDetails");
+const adminStatsEl = document.getElementById("adminStats");
+
+async function loadAdminStats() {
+  if (!adminStatsEl) return;
+  adminStatsEl.innerHTML = `
+    <div class="admin-stats-grid mb-4">
+      <a href="bookings.html" class="stat-card"><span class="stat-value">…</span><span class="stat-label">Pending Bookings</span></a>
+      <a href="accepted-bookings.html" class="stat-card"><span class="stat-value">…</span><span class="stat-label">Accepted Bookings</span></a>
+      <a href="manage-users.html" class="stat-card"><span class="stat-value">…</span><span class="stat-label">Registered Users</span></a>
+    </div>`;
+
+  try {
+    const [pending, accepted, users] = await Promise.all([
+      getPendingFutureBookings(),
+      getAcceptedBookings(),
+      getAllUsers()
+    ]);
+
+    adminStatsEl.innerHTML = `
+      <div class="admin-stats-grid mb-4">
+        <a href="bookings.html" class="stat-card">
+          <span class="stat-value">${pending.length}</span>
+          <span class="stat-label">Pending Bookings</span>
+        </a>
+        <a href="accepted-bookings.html" class="stat-card">
+          <span class="stat-value">${accepted.length}</span>
+          <span class="stat-label">Accepted Bookings</span>
+        </a>
+        <a href="manage-users.html" class="stat-card">
+          <span class="stat-value">${users.length}</span>
+          <span class="stat-label">Registered Users</span>
+        </a>
+      </div>`;
+  } catch {
+    adminStatsEl.innerHTML = "";
+  }
+}
 
 requireAuth("login.html").then((session) => {
   if (!session) return;
@@ -37,6 +76,10 @@ requireAuth("login.html").then((session) => {
 
   if (bookCtaEl && !isAdmin) {
     bookCtaEl.innerHTML = `<div class="d-grid"><a class="btn btn-danger btn-sm mt-4 mb-2 w-100" id="btn-profile" href="appointment.html">Book appointment</a></div>`;
+  }
+
+  if (isAdmin) {
+    loadAdminStats();
   }
 
   if (detailsEl) {
